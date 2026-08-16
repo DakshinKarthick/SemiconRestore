@@ -80,16 +80,22 @@ remove_all_slides(prs)
 # 1 — team
 s = base(prs, 1, "SemiconRestore", "TEAM DETAILS")
 text(s, "FAST, DETAIL-PRESERVING 2× IMAGE RESTORATION", .72, 1.37, 10.8, .42, 20, TEAL, True)
-rect(s, .7, 2.05, 7.6, 3.95)
-text(s, "TEAM LEAD", 1.05, 2.42, 2.0, .3, 12, MUTED, True)
-text(s, "Dakshin Karthick S", 1.05, 2.83, 6.4, .55, 30, WHITE, True)
-rich_lines(s, [("Role  ", "ML Engineer & Project Lead"), ("Academic year  ", "2026"),
-               ("College  ", "PSG College of Technology"), ("Email  ", "23z312@psgtech.ac.in")],
-           1.05, 3.55, 6.7, 2.0, 17, 10)
-rect(s, 8.65, 2.05, 3.9, 3.95, RGBColor(11, 47, 66))
-text(s, "PROJECT PROMISE", 9.05, 2.45, 3.1, .3, 12, TEAL, True)
-text(s, "One command.\n400 images.\nRestored at 2×.", 9.05, 3.05, 3.0, 1.75, 29, WHITE, True)
-pill(s, "H100-READY PIPELINE", 9.05, 5.22, 2.92, TEAL)
+members = [
+    ("RAHUL R", "rahul.ramsraji@gmail.com"),
+    ("DINESH T M", "23z320@psgtech.ac.in"),
+    ("DAKSHIN KARTHICK S", "dakshinkarthicks@outlook.com"),
+]
+for i, (name, email) in enumerate(members):
+    x = .62 + i * 4.22
+    rect(s, x, 2.03, 3.82, 3.95, RGBColor(12, 39, 59), line=[TEAL, BLUE, ORANGE][i])
+    text(s, f"0{i+1}", x+.28, 2.34, .55, .28, 14, [TEAL, BLUE, ORANGE][i], True)
+    text(s, name, x+.28, 2.87, 3.25, .72, 19, WHITE, True)
+    text(s, "ACADEMIC YEAR", x+.28, 3.82, 2.8, .22, 10, MUTED, True)
+    text(s, "2026", x+.28, 4.10, 2.8, .34, 17, WHITE, True)
+    text(s, "COLLEGE", x+.28, 4.63, 2.8, .22, 10, MUTED, True)
+    text(s, "PSG College Of Technology", x+.28, 4.91, 3.18, .42, 14, WHITE, True)
+    text(s, "EMAIL", x+.28, 5.43, 2.8, .22, 10, MUTED, True)
+    text(s, email, x+.28, 5.69, 3.18, .28, 11, WHITE, True)
 
 # 2 — problem
 s = base(prs, 2, "Problem Statement Addressed", "AI-BASED RESTORATION OF DEGRADED IMAGES")
@@ -167,17 +173,17 @@ for i,(h,items) in enumerate(cols):
 text(s,"Fresh-machine command",.75,6.56,2.0,.22,11,TEAL,True)
 text(s,"python infer.py --input-dir TEST --output-dir RESULTS --device cuda --batch-size 64 --amp",2.65,6.48,9.6,.35,13,WHITE,True)
 
-# 8 — links
-s = base(prs, 8, "GitHub & Demo", "REPRODUCIBLE HANDOFF")
+# 8 — prototype
+s = base(prs, 8, "Prototype & Demo", "REPRODUCIBLE HANDOFF")
 rect(s,.72,1.55,11.75,1.38,RGBColor(11,47,66),line=TEAL)
-text(s,"PUBLIC REPOSITORY",1.03,1.88,2.4,.25,12,TEAL,True)
-text(s,"github.com/DakshinKarthick/SemiconRestore",3.15,1.78,8.7,.42,23,WHITE,True)
-text(s,"README • training • evaluation • checkpoint • tests • references",3.15,2.3,8.5,.25,12,MUTED)
-steps=[("1","CLONE + INSTALL","pip install -r requirements.txt"),("2","RUN EVALUATOR","python infer.py --input-dir … --output-dir …"),("3","VERIFY OUTPUT","same filenames • 256×256 • [0,1]")]
+text(s,"END-TO-END PROTOTYPE",1.03,1.82,3.1,.25,12,TEAL,True)
+text(s,"Input folder  →  batched restoration  →  output folder",3.38,1.76,8.2,.42,22,WHITE,True)
+text(s,"Standalone evaluator • automatic checkpoint loading • deterministic output names",3.38,2.3,8.2,.25,12,MUTED)
+steps=[("1","SET UP ENVIRONMENT","pip install -r requirements.txt"),("2","RUN EVALUATOR","python infer.py --input-dir … --output-dir …"),("3","VERIFY OUTPUT","same filenames • 256×256 • [0,1]")]
 for i,(n,h,b) in enumerate(steps):
     x=.72+i*4.05; rect(s,x,3.35,3.72,2.1,PANEL,line=BLUE)
     text(s,n,x+.25,3.67,.55,.42,26,TEAL,True); text(s,h,x+.92,3.7,2.45,.25,14,WHITE,True); text(s,b,x+.28,4.38,3.1,.62,13,MUTED)
-rect(s,.72,5.88,11.75,.58,RGBColor(12,39,59)); text(s,"Demo video: repository command-line walkthrough (link added on upload)",1.0,6.05,11.15,.24,13,MUTED,align=PP_ALIGN.CENTER)
+rect(s,.72,5.88,11.75,.58,RGBColor(12,39,59)); text(s,"Demonstration: degraded .npy inputs restored to 256×256 outputs in a single run",1.0,6.05,11.15,.24,13,MUTED,align=PP_ALIGN.CENTER)
 
 # 9 — references
 s = base(prs, 9, "Research & References", "SCIENTIFIC FOUNDATION")
